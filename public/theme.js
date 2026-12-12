@@ -1,4 +1,5 @@
-const STORAGE_KEY = "18-browser-theme";
+const STORAGE_KEY = "z-browser-theme";
+const LEGACY_STORAGE_KEY = "18-browser-theme";
 const root = document.documentElement;
 
 function systemTheme() {
@@ -9,7 +10,15 @@ function systemTheme() {
 
 function storedTheme() {
   try {
-    const value = localStorage.getItem(STORAGE_KEY);
+    let value = localStorage.getItem(STORAGE_KEY);
+    if (value !== "light" && value !== "dark") {
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy === "light" || legacy === "dark") {
+        value = legacy;
+        localStorage.setItem(STORAGE_KEY, legacy);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+      }
+    }
     return value === "light" || value === "dark" ? value : null;
   } catch {
     return null;

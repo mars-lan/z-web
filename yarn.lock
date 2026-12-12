@@ -5,14 +5,6 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"18-plus-web@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "18-plus-web@workspace:."
-  dependencies:
-    wrangler: "npm:4.171.1"
-  languageName: unknown
-  linkType: soft
-
 "@cloudflare/kv-asset-handler@npm:0.5.1":
   version: 0.5.1
   resolution: "@cloudflare/kv-asset-handler@npm:0.5.1"
@@ -1574,3 +1566,11 @@ __metadata:
   checksum: 10c0/588d65aa5837a46c8473cf57a9129115383f57aad5899915d37005950decfefc66bec85b8a1262dbefd623a122c279095074655889317311a554f9c2e290a5b3
   languageName: node
   linkType: hard
+
+"z-web@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "z-web@workspace:."
+  dependencies:
+    wrangler: "npm:4.171.1"
+  languageName: unknown
+  linkType: soft

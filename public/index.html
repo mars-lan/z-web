@@ -7,7 +7,14 @@
       (function () {
         var theme = null;
         try {
-          theme = localStorage.getItem("18-browser-theme");
+          theme = localStorage.getItem("z-browser-theme");
+          if (theme !== "light" && theme !== "dark") {
+            theme = localStorage.getItem("18-browser-theme");
+            if (theme === "light" || theme === "dark") {
+              localStorage.setItem("z-browser-theme", theme);
+              localStorage.removeItem("18-browser-theme");
+            }
+          }
         } catch (e) {}
         if (theme !== "light" && theme !== "dark") {
           theme = matchMedia("(prefers-color-scheme: light)").matches
@@ -23,7 +30,7 @@
       name="description"
       content="Coming of age. The new web is almost here."
     />
-    <link rel="canonical" href="https://18-plus.app/" />
+    <link rel="canonical" href="https://z-web.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Z" />
     <meta property="og:title" content="Z" />
@@ -31,8 +38,8 @@
       property="og:description"
       content="Coming of age. The new web is almost here."
     />
-    <meta property="og:url" content="https://18-plus.app/" />
-    <meta property="og:image" content="https://18-plus.app/og.png" />
+    <meta property="og:url" content="https://z-web.app/" />
+    <meta property="og:image" content="https://z-web.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -41,7 +48,7 @@
       name="twitter:description"
       content="Coming of age. The new web is almost here."
     />
-    <meta name="twitter:image" content="https://18-plus.app/og.png" />
+    <meta name="twitter:image" content="https://z-web.app/og.png" />
     <meta
       name="theme-color"
       content="#0E1415"
