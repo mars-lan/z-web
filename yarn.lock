@@ -5,10 +5,38 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
+"@cloudflare/build-output-utils@npm:^1.0.0":
+  version: 1.0.2
+  resolution: "@cloudflare/build-output-utils@npm:1.0.2"
+  dependencies:
+    "@cloudflare/config": "npm:1.1.1"
+  checksum: 10c0/6d75cf92173d3b8b0f3c338dd1f858c030e5f64a07582cd25336595da137d6eb5c9315653d60e8609f14ba37a7752f718913e7a9734b98fe81bb3f7fa2ea3b63
+  languageName: node
+  linkType: hard
+
+"@cloudflare/config@npm:1.1.1, @cloudflare/config@npm:^1.0.0":
+  version: 1.1.1
+  resolution: "@cloudflare/config@npm:1.1.1"
+  dependencies:
+    zod: "npm:4.6.6"
+  checksum: 10c0/3d33a2c42e647513d9c9039257e0c70f6a314506819de0d6c64f2a6e115ebf8ecffe0f45aa0f6871ccebfb3d0b718f9b4099106f8d000c6e762838d4af968dc2
+  languageName: node
+  linkType: hard
+
 "@cloudflare/kv-asset-handler@npm:0.5.1":
   version: 0.5.1
   resolution: "@cloudflare/kv-asset-handler@npm:0.5.1"
   checksum: 10c0/22534732df0fa3d51203e66b4ed0866f3c4db92d98ba1717338b4056978067a5e2e702a084532121001eeb64193913e23736f7e308af6997caf4957ab9c1dbde
+  languageName: node
+  linkType: hard
+
+"@cloudflare/runtime-types@npm:^1.0.0":
+  version: 1.0.3
+  resolution: "@cloudflare/runtime-types@npm:1.0.3"
+  dependencies:
+    miniflare: "npm:5.20261208.1"
+    workerd: "npm:1.20261208.1"
+  checksum: 10c0/33377dc98bb43a44b163b1f38633391e3dddbd2b1fd9154a12af02a6f92a97feb40b6fd04c02a177c13fc43d755b4d44a250d014d97eabd36902bc221cf39928
   languageName: node
   linkType: hard
 
@@ -712,6 +740,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cf@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "cf@npm:1.1.0"
+  dependencies:
+    "@cloudflare/build-output-utils": "npm:^1.0.0"
+    "@cloudflare/config": "npm:^1.0.0"
+    "@cloudflare/runtime-types": "npm:^1.0.0"
+    miniflare: "npm:^5.20261207.0"
+  bin:
+    cf: ./bin/cf
+    cloudflare: ./bin/cf
+  checksum: 10c0/9637e1ff57d69f82b01de4d7e93f92d9b0cf60e54301fc34470c5617e46b9f52e89d162e3e9be2cf4225e757703b37b5ed3aca72f64720cadc2e89c4f88edc75
+  languageName: node
+  linkType: hard
+
 "chalk@npm:5.3.0":
   version: 5.3.0
   resolution: "chalk@npm:5.3.0"
@@ -1139,7 +1182,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"miniflare@npm:5.20261208.1":
+"miniflare@npm:5.20261208.1, miniflare@npm:^5.20261207.0":
   version: 5.20261208.1
   resolution: "miniflare@npm:5.20261208.1"
   dependencies:
@@ -1586,6 +1629,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "z-web@workspace:."
   dependencies:
+    cf: "npm:^1.1.0"
     wrangler: "npm:4.173.1"
   languageName: unknown
   linkType: soft

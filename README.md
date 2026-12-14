@@ -1,18 +1,17 @@
 # z-web
 
-Static website for **Z**, served from [z-web.app](https://z-web.app) on Cloudflare Pages.
+Static website for **Z**, served from [z-web.app](https://z-web.app) on Cloudflare Workers.
 
 - **Production:** [z-web.app](https://z-web.app), [www.z-web.app](https://www.z-web.app)
-- **Preview:** [z-web.pages.dev](https://z-web.pages.dev)
 
 ## Setup
 
-Requirements: Node.js with Corepack (Yarn 4.18+) and a Cloudflare account with the `z-web.app` zone and the `z-web` Pages project.
+Requirements: Node.js with Corepack (Yarn 4.18+) and a Cloudflare account with the `z-web.app` zone.
 
 ```sh
 corepack enable
 yarn
-yarn wrangler login
+yarn cf auth login
 ```
 
 ## Local development
@@ -21,7 +20,7 @@ yarn wrangler login
 yarn dev
 ```
 
-Serves the `public/` directory through Wrangler Pages.
+Serves the `public/` directory through `cf` (Wrangler bundler under the hood).
 
 ## Deploy
 
@@ -29,4 +28,4 @@ Serves the `public/` directory through Wrangler Pages.
 yarn deploy
 ```
 
-Uploads `public/` to the `z-web` Pages project (see `wrangler.jsonc`). Custom hostnames `z-web.app` and `www.z-web.app` are attached in the Cloudflare dashboard. When editing DNS, leave existing Google Workspace MX and TXT records on the zone unless you are migrating email.
+Builds and deploys the `z-web` Worker (see `cloudflare.config.ts`). Custom hostnames `z-web.app` and `www.z-web.app` are attached in the Cloudflare dashboard. When editing DNS, leave existing Google Workspace MX and TXT records on the zone unless you are migrating email.
